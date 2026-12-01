@@ -377,8 +377,8 @@ def scene_catch():
     grow(s1, 20, 150); grow(n1, 20, 150)
     hide_from(s1, 185); hide_from(n1, 185)
     # phase 2 (frames 190-380): both bend near the meeting zone and cross at ~right angle
-    S2 = [(0, -4.4, 0.5), (0, -0.9, 0.5), (0.25, -0.4, 0.5), (1.6, 0.05, 0.5)]
-    N2 = [(0.9, 4.4, 0.5), (0.9, 1.0, 0.5), (0.6, 0.55, 0.5), (-0.6, 0.1, 0.5)]
+    S2 = [(0, -4.4, 0.5), (0, -0.3, 0.5), (0.3, 0.2, 0.5), (1.45, 0.2, 0.5)]
+    N2 = [(0.9, 4.4, 0.5), (0.9, 1.2, 0.5), (0.75, 0.6, 0.5), (0.75, -0.25, 0.5)]
     # densify
     def dens(P, n=12):
         out = []
@@ -389,10 +389,10 @@ def scene_catch():
     hide_until(s2, 190); hide_until(n2, 190); grow(s2, 190, 340); grow(n2, 190, 340)
     # catch zone band (wide translucent ember strip), grows 250-330
     zm = mat('zone', EMBER, 0.6, emit=0.8, alpha=0.0); key_alpha(zm, [(240, 0.0), (300, 0.45)])
-    z = box('zone', (0.45, 0.25, 0.42), (2.9, 0.16, 0.04), zm, rot=(0, 0, math.radians(18)))
-    flash = cyl('flash', (0.45, 0.28, 0.6), 0.25, 0.05, mat('flashm', (255, 240, 200), 0.3, emit=12.0), v=16)
+    z = box('zone', (0.7, 0.2, 0.42), (3.0, 0.9, 0.04), zm)
+    flash = cyl('flash', (0.75, 0.2, 0.6), 0.25, 0.05, mat('flashm', (255, 240, 200), 0.3, emit=12.0), v=16)
     hide_until(flash, 336); pop(flash, 336, 346, (1.0, 1.0, 1.0))
-    anchor('south', (0, -2.6, 0.5)); anchor('north', (0.9, 2.6, 0.5)); anchor('meet', (0.45, 0.28, 0.5)); anchor('zone', (1.7, 0.6, 0.5))
+    anchor('south', (0, -2.6, 0.5)); anchor('north', (0.9, 2.6, 0.5)); anchor('meet', (0.75, 0.2, 0.5)); anchor('zone', (1.9, 0.55, 0.5))
     lights()
     cam = cam_iso((0.4, 0.0, 0.5), 11.0, 20, 30)
     set_cam(cam, (0.4, 0.0, 0.5), 15, 28, frame=1); set_cam(cam, (0.4, 0.1, 0.5), 30, 42, frame=NFR); _linearize(cam.parent)
