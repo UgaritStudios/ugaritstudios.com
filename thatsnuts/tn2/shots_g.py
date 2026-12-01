@@ -152,7 +152,7 @@ def letters(sp, d):
                 if a > 0: text(img, (x, 470), GL[k], bitter(110), fill=(150, 40, 30), anchor='mm', alpha=a, shadow=False)
             u = ease((t-ev(sp, 'dist', 2.0))/0.6)
             if u > 0:
-                dimline(dr, (160, 600), (460, 600), u); lab(img, 310, 700, '20.59 m', t, ev(sp, 'dist', 2.0)+0.4, 36)
+                dimline(dr, (160, 600), (430, 600), u); lab(img, 295, 700, '20.59 m', t, ev(sp, 'dist', 2.0)+0.4, 36)
             lab(img, W/2, 820, '20.59 m = 1/50 OF THE PLANNED ROUTE', t, ev(sp, 'fifty', 99), 36)
         else:
             tt = t-ta
