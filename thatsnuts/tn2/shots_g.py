@@ -194,7 +194,7 @@ def detour(sp, d):
             c = ease((t-tt)/1.6)
             pl(dr, [p0, p1, p2], c, BRASS_L, 5, dash=10)
             lab(img, p1[0]-40, p1[1], 'TURN 45°', t, tt+1.0, 30, anchor='rm')
-            lab(img, X+60, y273+40, 'TURN 22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X-60, p2[1]+10, 'TURN 22.5°', t, tt+1.4, 30, anchor='lm')
+            lab(img, X+60, y273+40, 'TURN 22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X-40, p2[1]+10, 'TURN 22.5°', t, tt+1.4, 30, anchor='rm')
             lab(img, 420, 900, 'ISOSCELES TRIANGLE: TWO EQUAL SIDES', t, tt+2.0, 30)
         if t > to:
             o = ease((t-to)/1.8)
