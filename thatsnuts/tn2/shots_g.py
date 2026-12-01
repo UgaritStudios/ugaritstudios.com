@@ -96,7 +96,7 @@ def rate(sp, d):
             b = ease((t-ts)/0.4); text(img, (W/2, 660), 'TWO CREWS: NORTH + SOUTH', mont(46), fill=BRASS_L, anchor='mm', alpha=b)
         ty = ev(sp, 'years', 99)
         if t > ty:
-            yrs = min(8, int(1+(t-ty)/0.08)); im = brass_text(f'{yrs}+ YEARS' if yrs == 8 else f'{yrs} YEARS', 120)
+            im = brass_text('8+ YEARS', 120)
             img.paste(im, (int(W/2-im.width/2), 730), im)
         yield img
 
@@ -180,9 +180,9 @@ def detour(sp, d):
         t = i/FPS; img = blueprint_bg(t); dr = ImageDraw.Draw(img, 'RGBA')
         text(img, (X, YN-50), 'N', mont(40), fill=BRASS_L, anchor='mm'); text(img, (X, YS+60), 'S', mont(40), fill=BRASS_L, anchor='mm')
         pl(dr, [(X, YN), (X, YS)], 1.0, (90, 130, 180), 3, dash=12)
-        a = ease((t-0.2)/0.8); pl(dr, [(X, YN), (X, y273)], a, LINE, 10)
+        a = 1.0 if tb <= 0.05 else ease((t-0.2)/0.8); pl(dr, [(X, YN), (X, y273)], a, LINE, 10)
         if t > tb:
-            b = ease((t-tb)/0.5)
+            b = 1.0 if tb <= 0.05 else ease((t-tb)/0.5)
             for k in range(14):
                 yy = y273+12+k*7; dr.line((X-260*b, yy, X+260*b, yy+18), fill=(140, 90, 60, 200), width=3)
             lab(img, X+330, y273+60, 'WATER, WEAK ROCK, MUD', t, tb+0.3, 30, anchor='lm')
@@ -198,9 +198,9 @@ def detour(sp, d):
             lab(img, 420, 900, 'ISOSCELES TRIANGLE: TWO EQUAL SIDES', t, tt+2.0, 30)
         if t > to:
             o = ease((t-to)/1.8)
-            ys = YS-390*S; q1 = (p1[0]-25, p1[1]+18); q2 = (X+45, p2[1]+22); q3 = (X+38, (p2[1]+ys)/2+8); q4 = (X+34, ys-6)
+            ys = YS-390*S; q1 = (p1[0]-30, p1[1]+20); q2 = (X-55, p2[1]+20); q3 = (X-42, (p2[1]+ys)/2); q4 = (X+6, ys-6)
             pl(dr, [p0, q1, q2, q3, q4], o, EMBER, 10)
-            lab(img, X+150, p2[1]+30, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
+            lab(img, X+150, (p2[1]+ys)/2 if False else p2[1]+40, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
         if t > ts:
             s = ease((t-ts)/1.2); pl(dr, [(X, YS), (X, YS-390*S)], s, (120, 210, 255), 10)
             lab(img, X+150, YS-150*S, 'SOUTH: STRAIGHT, STOPPED AT ~390 m', t, ts+1.0, 30, anchor='lm')
