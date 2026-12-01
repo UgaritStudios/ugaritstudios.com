@@ -1,0 +1,92 @@
+[COLD OPEN]
+[SCENE: RECONSTRUCTION: darkness; an oil lamp flickers in a narrow rock tunnel, a digger's silhouette from behind; pickaxe sounds from opposite directions]
+[SCENE: REAL PHOTO: the lamp-lit tunnel of Eupalinos today, slow push-in]
+Two crews. One mountain. More than a kilometre of solid limestone between them. No compass, no GPS, no lasers, no way to see each other. They start digging from opposite sides, toward each other, by lamplight. Years later, deep inside the mountain, they meet.
+And when engineers measured the meeting point, the two halves of the tunnel were off in height by only a few tens of centimetres.
+This is the Tunnel of Eupalinos, on the Greek island of Samos. It was dug in the 6th century BC. And it's one of the first tunnels in history where someone used geometry, not luck, to make two teams meet in the dark.
+So how do you aim a tunnel through a mountain you can't see through? Let's find out.
+
+[CHAPTER 1: A CITY RUNNING OUT OF WATER]
+[TRANSITION: NUT]
+[SCENE: MAP: Samos just off the coast of modern Turkey; zoom to the ancient city (today Pythagoreion) and Mount Kastro behind it]
+Samos sits just off the coast of modern Turkey. In the 6th century BC, its capital city, also called Samos, was rich, crowded and growing. Today the town on that spot is called Pythagoreion, after Samos's most famous son, the mathematician Pythagoras.
+[SCENE: REAL PHOTO: Pythagoreion harbour, ancient walls]
+The city had a problem. It had outgrown its wells and cisterns. There was a good spring on the island, but it was on the wrong side of a mountain, Mount Kastro, which the ancient historian Herodotus describes as about 900 feet high.
+[SCENE: ISOMETRIC: the island diorama: city on the coast, the mountain, the spring behind it; an open pipe around the mountain glows red]
+There was a second problem: war. A water pipe running around the mountain, in the open, would be an easy target. Any enemy could find it, cut it, and wait for the city to get thirsty.
+So the solution was bold: go through the mountain. Hide the water underground, where no enemy could find it.
+[SCENE: BLUEPRINT: name card for Eupalinos of Megara; map pin on Megara]
+The man hired for the job was an engineer named Eupalinos, from the city of Megara in mainland Greece. Herodotus, writing around 440 BC, named him as the builder and called the tunnel one of the three greatest engineering feats in the Greek world. Its exact date isn't certain. Herodotus mentions it while telling the story of the ruler Polycrates, who ruled from around 540 to 522 BC, and the American Society of Civil Engineers dates the start of work to around 530 BC. Some historians argue it could be earlier.
+
+[CHAPTER 2: THE PROBLEM OF DIGGING BLIND]
+[TRANSITION: NUT]
+[SCENE: GRAPHICS: 1,036 m bar compared with ten football pitches; tunnel cross-section 1.8 x 1.8 m next to two people]
+Let's understand why this is so hard.
+The tunnel is about 1,036 metres long. That's roughly ten football pitches end to end, through rock. It's only about 1.8 metres wide and 1.8 metres high, so there's room for just two diggers at the face at any one time.
+[SCENE: GRAPHICS: counter 12-15 cm per day; calendar flipping to 8 years]
+Archaeologist Hermann Kienast, who studied the tunnel for years, estimated that workers could chip out only about 12 to 15 centimetres of limestone per day. At that rate, a single crew would need decades. That's why Eupalinos split the job: one crew from the north, one from the south. Even then, Kienast calculated the dig took at least eight years.
+[SCENE: ISOMETRIC: mountain diorama; two tunnels start from opposite sides; one drifts slightly and the two pass each other]
+But splitting the job creates a terrifying problem. If each crew is off by just a little, a degree of angle here, a metre of height there, they'll miss. Two tunnels running side by side, never touching. Picture two people trying to meet in the middle of a dark forest by walking toward each other, each with only a rough idea of where the other one started.
+And you can't stand on the mountain and see both entrances at once. You can't drop a string through solid rock. You have to work out the direction of the tunnel on the surface, and then carry that direction, perfectly, deep underground.
+
+[CHAPTER 3: HOW TO AIM THROUGH A MOUNTAIN]
+[TRANSITION: NUT]
+[SCENE: ISOMETRIC: aerial view of the mountain; a row of poles (the "mountain line") pops up over the summit; south and north lines drop into the mountain]
+Here's what researchers think Eupalinos did.
+First, he laid out what's called a mountain line: a straight line of markers running up and over the mountain, at the easiest part of the summit. Picture a row of poles, each one lined up by eye with the poles before and after it, like sighting down a row of fence posts.
+Then he connected that mountain line to a south line going straight into the mountain on the south side, and a north line going into the mountain on the north side. Now both crews had a direction to dig, tied to the same straight line over the top.
+[SCENE: CUTAWAY: tunnel interior; a sight line from the digging face back to the daylight of the entrance; the tunnel drifts and a notch is cut to restore the view]
+Underground, the diggers kept their course straight by sighting back toward the light of the entrance. And we have evidence of this. In the southern half, the tunnel accidentally drifted west and had to be corrected, and you can still see a notch cut out of the rock on the inside of the curve, made to restore the line of sight back to the entrance.
+[SCENE: REAL PHOTO: the walls of the tunnel; BLUEPRINT: Greek letters spaced 20.59 m]
+There's more evidence painted right on the walls. On the west wall, there are Greek letters in alphabetical order, spaced at regular intervals of 20.59 metres. That spacing seems to be Eupalinos's basic unit of measurement: exactly one-fiftieth of the planned route through the mountain. For angles, researchers believe he used a unit of 7.5 degrees, which is one-twelfth of a right angle.
+So, a measured unit of length, a measured unit of angle, and straight lines. That's the whole toolkit. Pure geometry, centuries before Euclid wrote it all down in his famous textbook.
+
+[CHAPTER 4: THE DETOUR]
+[TRANSITION: NUT]
+[SCENE: BLUEPRINT: plan view; the north tunnel hits a band of wet, crumbling rock at 273 m; it swerves west in a triangle, overshoots, then corrects east]
+Of course, rock doesn't care about your plans.
+About 273 metres in from the north end, the northern crew hit trouble: water, weak rock and mud. Keep going straight and the tunnel might collapse. So Eupalinos changed course.
+And he did it with geometry. He planned the detour as an isosceles triangle, a triangle with two equal sides, with angles of 22.5, 45 and 22.5 degrees. Turn off the line by 22.5 degrees, dig a set distance, turn by 45 degrees the other way, dig the same distance again, and in theory you land right back on your original line, just further along.
+[SCENE: BLUEPRINT: the ideal triangle vs the actual path that overshoots slightly]
+In practice, measuring errors crept in, and the crew overshot. When they realized, they turned the tunnel back east again. Meanwhile, the southern crew dug in a completely straight line, then stopped after about 390 metres.
+Now Eupalinos had a crisis. The northern tunnel had wandered. Both crews were somewhere deep inside the mountain. And he needed them to meet.
+
+[CHAPTER 5: THE CATCHING TRICK]
+[TRANSITION: NUT]
+[SCENE: ISOMETRIC: two tunnel ends approaching but offset sideways; both bend toward each other forming a wide "catch zone"]
+This is my favourite part.
+Eupalinos knew his measurements weren't perfect. If the two tunnels ended up parallel but more than about two metres apart sideways, they'd slide past each other and never meet. So he didn't aim the two tunnels straight at each other. He deliberately bent both of them near the expected meeting point. The north tunnel turned one way, the south tunnel turned the other.
+Why? Think of trying to catch a ball with one finger versus catching it with your arms spread wide. Bending both tunnels sideways turned a narrow target into a wide one. According to Kienast's analysis, this gave a catching width about 17 metres wider. Even if the tunnels had drifted apart, one would cross the other. And that's what happened: the two halves meet at nearly a right angle, a sharp dog-leg that's still there in the rock today.
+There's also a final helper: sound. In this kind of rock, the crews could probably hear each other working from about 12 metres away. Once they were within earshot, they could steer toward the noise.
+[SCENE: CUTAWAY: vertical cross-section; the north tunnel's roof rises 2.5 m near the join while the south tunnel's floor drops 0.6 m, making a tall "window" for the meeting]
+He used the same idea for height. If one tunnel ended up higher than the other, they could pass one above the other. So near the meeting point, he made the northern tunnel taller by raising the roof 2.5 metres, and made the southern tunnel deeper by lowering the floor 0.6 metres. A bigger window meant a bigger chance of meeting.
+And here's the kicker: he barely needed it. When modern researchers measured the meeting point, the vertical error was only a few tens of centimetres. The American Society of Civil Engineers puts it at about two feet. After years of digging through a mountain by lamplight... let that sink in.
+
+[CHAPTER 6: A TUNNEL INSIDE A TUNNEL]
+[TRANSITION: NUT]
+[SCENE: CUTAWAY: tunnel sliced open; level floor vs spring water level 3 m below]
+But the story has a twist. Eupalinos kept the main tunnel almost perfectly level. Partly that was practical: a sloping tunnel would collect groundwater at the uphill digging face. But water needs a slope to flow.
+And something else went wrong. The tunnel floor ended up about 3 metres higher than the water coming from the spring. It seems that building the reservoir at the spring made the spring's outlet sink after work had started. So the water couldn't flow through the beautiful tunnel they'd just dug.
+[SCENE: CUTAWAY: walking tunnel above, the deep water channel below getting deeper toward the south, vertical shafts every ~10 m]
+The fix? Dig a second channel underneath. Next to and below the eastern side of the main tunnel, workers cut a narrow trench, about 60 centimetres wide, getting deeper as it went: around 4 metres deep at the north end and about 8.5 metres deep at the south end. That gave the water a gentle downhill slope. The American Society of Civil Engineers gives the channel's slope as 0.36 percent, a drop of just 36 centimetres for every 100 metres.
+How do you dig a trench that deep in a cramped tunnel? You dig shafts straight down from the main tunnel, roughly every 10 metres, and then link the bottoms together. After construction, those shafts became inspection holes.
+[SCENE: REAL PHOTO: terracotta pipe sections; CUTAWAY: pipe with the top quarter cut open]
+Inside the channel, the water ran through a pipe made of terracotta, which is baked clay, in sections 72 centimetres long and 26 centimetres across. The full pipeline needed around 5,000 of them, joined with lime mortar. And here's a smart maintenance hack: the top quarter of each pipe was cut open, so workers could scoop out mud and sediment and keep the water flowing.
+
+[CHAPTER 7: THE HIDDEN SPRING AND A THOUSAND YEARS OF WATER]
+[TRANSITION: NUT]
+[SCENE: ISOMETRIC: the covered spring reservoir with stone pillars; the buried channel winding along the hillside]
+The spring itself was hidden too. It sits about 52 metres above sea level and gives about 400 cubic metres of water a day. That's 400,000 litres, every day. Builders covered it with a reservoir roofed with massive stone slabs held up by fifteen stone pillars. Centuries later, a church was built over the top, hiding it even more.
+From the spring, a buried channel wound 890 metres along the hillside to the north entrance, even though the straight-line distance is only 370 metres. At the south end, another hidden channel carried the water on to the city's fountains.
+[SCENE: GRAPHICS: timeline 6th c. BC to 7th c. AD]
+And it worked. The Eupalinian aqueduct supplied the city for more than a thousand years. Some sources say around 1,100 years; the American Society of Civil Engineers says around 1,200. Then it slowly silted up. In the 7th century AD, people used the southern section as a refuge, and built a cistern inside to catch water dripping from the rock.
+Then it was forgotten. It took until the 1800s to find it again: in 1853 the French archaeologist Victor Guérin identified the spring, and in 1884 the German archaeologist Ernst Fabricius published the first study of the tunnel.
+[SCENE: GRAPHICS: UNESCO 1992 and ASCE 2017 badges]
+Today it's part of a UNESCO World Heritage Site, listed in 1992, and in 2017 it was named an International Historic Civil Engineering Landmark.
+[SCENE: REAL PHOTO: visitors walking the lit southern section; GRAPHICS: known vs theory card]
+So here's what we know, and what we don't. We know the length, the detour, the painted measuring marks, the bent meeting point and the deep water channel, because they're still there in the rock. What we don't know for sure is exactly which instruments Eupalinos used on the surface, or exactly when the work began. Researchers have strong reconstructions, but no instruction manual survived.
+What survived is the tunnel. Two crews, one mountain, and a man who trusted geometry enough to bet years of work on it.
+
+[OUTRO]
+[SCENE: lamplight on the dog-leg meeting point; nut "!" sting on "That's nuts!"; end screen]
+Two and a half thousand years later, the exact spot where those two crews broke through and found each other in the dark is still there, carved in the rock... and frankly? That's nuts! For more mind-blowing engineering, hit subscribe. See you in the next one.
