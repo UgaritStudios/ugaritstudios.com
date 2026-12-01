@@ -138,6 +138,7 @@ def sight(sp, d):
                 cut = [(x, min(cy(x)-hw, cy(x)-hw+(y0-12-(cy(x)-hw))*b)) for x in seg]
                 dr.polygon(wall+cut[::-1], fill=(30, 40, 58, 255)); dr.line(cut, fill=EMBER, width=5)
             lab(img, 1170, y0-150, 'NOTCH CUT TO RESTORE THE VIEW', t, tc+0.3, 30)
+            if b >= 1: pl(dr, [(xs[-1], cy(xs[-1])), (150, y0)], 1.0, (255, 230, 150, 255), 4, dash=14)
         yield img
 
 # ---- 5. painted letters every 20.59 m + angle unit 7.5 deg ----
