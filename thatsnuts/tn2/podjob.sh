@@ -1,6 +1,6 @@
 # job: Blender scenes for TN #2 (Eupalinos)
 set -x
-SHA=d2eff0c008d5e4ddd1284717b2d4b423eea2000e
+SHA=bed84482682fc3858ec2a81c454d446dd33bc141
 cd /w/work && curl -sfL https://raw.githubusercontent.com/UgaritStudios/ugaritstudios.com/$SHA/thatsnuts/tn2/eup3d.py -o eup3d.py
 mkdir -p /w/out/b3d
 for S in island miss line catch window channel pipe spring; do
