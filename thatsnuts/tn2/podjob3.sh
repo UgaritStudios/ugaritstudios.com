@@ -9,7 +9,7 @@ mkdir -p /home/user && unzip -oq b2d.zip -d /home/user && unzip -oq fin.zip -d /
 mkdir -p /usr/share/fonts/truetype/higgsfield && cp /home/user/tn2/fontx/*.ttf /usr/share/fonts/truetype/higgsfield/ && fc-cache -f >/dev/null 2>&1
 pip install -q --break-system-packages pillow numpy 2>&1 | tail -1
 mkdir -p /home/user/tn2/b3d && cp /w/out/b3d/* /home/user/tn2/b3d/
-cd /home/user/tn2 && python3 -c "import json;p=json.load(open('plan.json'));p[38]['ev']['l0']=9.46;p[53]['speed']=0.55;json.dump(p,open('plan.json','w'),indent=0)"
+cd /home/user/tn2 && python3 -c "import json;p=json.load(open('plan.json'));p[38]['ev']['l0']=9.46;p[53]['speed']=0.55;p[61]['labels'][0][0]='meet';json.dump(p,open('plan.json','w'),indent=0)"
 cd /home/user/tn2 && ffmpeg -v error -y -i mix.flac mix.wav
 NW=$(nproc); [ $NW -gt 16 ] && NW=16
 IDS=$(python3 -c "import json,os;print(' '.join(str(p['i']) for p in json.load(open('plan.json')) if p['type'] in ('vlab','chapter') or not os.path.exists('segs/s%03d.mp4'%p['i'])))")
