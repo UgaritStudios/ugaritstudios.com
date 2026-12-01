@@ -138,7 +138,7 @@ def sight(sp, d):
         yield img
 
 # ---- 5. painted letters every 20.59 m + angle unit 7.5 deg ----
-GL = 'ΑΒΓΔΕΖΗΘΙΚΛΜ'
+GL = 'ABΓΔEZHΘIKΛM'  # Latin lookalikes where the Greek capital is identical (font lacks those glyphs)
 def letters(sp, d):
     n = nfr(d); ta = ev(sp, 'angle', 99)
     for i in range(n):
@@ -183,20 +183,20 @@ def detour(sp, d):
                 yy = y273+12+k*7; dr.line((X-260*b, yy, X+260*b, yy+18), fill=(140, 90, 60, 200), width=3)
             lab(img, X+330, y273+60, 'WATER, WEAK ROCK, MUD', t, tb+0.3, 30, anchor='lm')
             lab(img, X-330, y273, '273 m', t, tb+0.3, 32, anchor='rm')
-        L = 150*S*1.0/0.9239  # leg length so the triangle base is ~280 px
+        L = 230  # px, enlarged for legibility (not to scale)
         ang = math.radians(22.5)
         p0 = (X, y273); p1 = (X-L*math.sin(ang), y273+L*math.cos(ang)); p2 = (X, y273+2*L*math.cos(ang))
         if t > tt:
             c = ease((t-tt)/1.6)
             pl(dr, [p0, p1, p2], c, BRASS_L, 5, dash=10)
             lab(img, p1[0]-40, p1[1]-80, '45°', t, tt+1.0, 30, anchor='rm')
-            lab(img, X+40, y273+80, '22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X+40, p2[1]-40, '22.5°', t, tt+1.4, 30, anchor='lm')
+            lab(img, X+60, y273+70, '22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X+60, p2[1]-50, '22.5°', t, tt+1.4, 30, anchor='lm')
             lab(img, 420, 900, 'ISOSCELES TRIANGLE: TWO EQUAL SIDES', t, tt+2.0, 30)
         if t > to:
             o = ease((t-to)/1.8)
-            q1 = (p1[0]-28, p1[1]+18); q2 = (X+60, p2[1]+70); q3 = (X+52, p2[1]+150); q4 = (X+40, YN+650*S)
+            q1 = (p1[0]-40, p1[1]+30); q2 = (X+70, p2[1]+60); q3 = (X+60, p2[1]+120); q4 = (X+40, max(p2[1]+170, YN+650*S))
             pl(dr, [p0, q1, q2, q3, q4], o, EMBER, 10)
-            lab(img, X+150, p2[1]+90, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
+            lab(img, X+150, p2[1]+80, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
         if t > ts:
             s = ease((t-ts)/1.2); pl(dr, [(X, YS), (X, YS-390*S)], s, (120, 210, 255), 10)
             lab(img, X+330, YS-200*S, 'SOUTH: STRAIGHT, STOPPED AT ~390 m', t, ts+1.0, 30, anchor='lm')
