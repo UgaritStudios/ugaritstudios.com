@@ -28,6 +28,7 @@ PY
   mkdir -p /w/bl && curl -sL $URL | tar -xJ -C /w/bl && ln -sfn $(ls -d /w/bl/blender-*) /w/blender
 fi
 $B --version | head -1
+python3 -c "import ctypes;c=ctypes.CDLL('libcuda.so.1');print('CUINIT',c.cuInit(0))"
 touch /w/out/READY
 API=https://api.github.com/repos/UgaritStudios/ugaritstudios.com/contents/thatsnuts/tn2/podjob.sh?ref=render-jobs
 last=""; n=0
