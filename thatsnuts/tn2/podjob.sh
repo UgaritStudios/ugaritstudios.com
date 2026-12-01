@@ -1,14 +1,17 @@
-# job: Blender scenes for TN #2 (Eupalinos)
+# diag job
 set -x
-SHA=bed84482682fc3858ec2a81c454d446dd33bc141
-cd /w/work && curl -sfL https://raw.githubusercontent.com/UgaritStudios/ugaritstudios.com/$SHA/thatsnuts/tn2/eup3d.py -o eup3d.py
-mkdir -p /w/out/b3d
-for S in island miss line catch window channel pipe spring; do
-  [ -f /w/out/b3d/tn3d_$S.mp4 ] && continue
-  T0=$(date +%s)
-  /w/blender/blender -b -P eup3d.py -- --scene $S --out /w/work/b3d --samples 32 --pct 100 --device GPU 2>&1 | grep --line-buffered -E "GPU_DEVICE|DEVICES|gpu err|NO GPU|Error|Traceback|NFR|DONE|Fra:.*0000 " 
-  ffmpeg -y -loglevel error -framerate 30 -i /w/work/b3d/$S/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 -preset medium /w/out/b3d/tn3d_$S.mp4
-  cp /w/work/b3d/track_$S.json /w/out/b3d/
-  echo "SCENE $S seconds=$(( $(date +%s)-T0 )) frames=$(ls /w/work/b3d/$S | wc -l)"
-done
-cd /w/out && zip -q -r b3d.zip b3d && ls -la /w/out/b3d
+ls -la /usr/lib/x86_64-linux-gnu/libcuda* /usr/lib/x86_64-linux-gnu/libnvidia-ptxjitcompiler* 2>&1 | head
+nvidia-smi
+python3 -c "
+import ctypes
+c=ctypes.CDLL('libcuda.so.1'); r=c.cuInit(0); n=ctypes.c_int(); c.cuDeviceGetCount(ctypes.byref(n)); v=ctypes.c_int(); c.cuDriverGetVersion(ctypes.byref(v)); print('cuInit',r,'count',n.value,'drv',v.value)"
+echo "CVD=$CUDA_VISIBLE_DEVICES NVD=$NVIDIA_VISIBLE_DEVICES"
+cat > /w/work/d.py <<'P'
+import bpy
+p=bpy.context.preferences.addons['cycles'].preferences
+for t in ('OPTIX','CUDA'):
+    p.compute_device_type=t; p.refresh_devices(); print('DEV',t,[(d.name,d.type) for d in p.devices])
+P
+/w/blender/blender -b --debug-cycles -P /w/work/d.py 2>&1 | grep -iE "cuda|optix|DEV|error" | head -30
+if [ ! -x /w/bl45/blender-4.5.3-linux-x64/blender ]; then mkdir -p /w/bl45 && curl -sL https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz | tar -xJ -C /w/bl45; fi
+/w/bl45/blender-4.5.3-linux-x64/blender -b -P /w/work/d.py 2>&1 | grep -E "DEV|rror" | head
