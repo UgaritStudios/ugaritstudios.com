@@ -10,10 +10,20 @@ which ffmpeg || pip install -q --break-system-packages imageio-ffmpeg
 python3 -c 'import PIL,numpy' || pip install -q --break-system-packages pillow numpy
 B=/w/blender/blender
 if [ ! -x $B ]; then
-  curl -sL https://download.blender.org/release/Blender5.0/ -o /tmp/idx.html
-  V=$(grep -o 'blender-5\.0\.[0-9]*-linux-x64\.tar\.xz' /tmp/idx.html | sort -V | tail -1)
-  URL=https://download.blender.org/release/Blender5.0/$V
-  [ -z "$V" ] && URL=https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+  URL=$(python3 - <<'PY'
+import re,urllib.request
+def get(u): return urllib.request.urlopen(u,timeout=60).read().decode()
+idx=get("https://download.blender.org/release/")
+vers=sorted({(int(a),int(b)) for a,b in re.findall(r'Blender(\d+)\.(\d+)/',idx)})
+for a,b in reversed(vers):
+    d=f"https://download.blender.org/release/Blender{a}.{b}/"
+    files=re.findall(r'blender-(\d+\.\d+\.\d+)-linux-x64\.tar\.xz"',get(d))
+    if files:
+        v=sorted(files,key=lambda s:[int(x) for x in s.split('.')])[-1]
+        print(f"{d}blender-{v}-linux-x64.tar.xz"); break
+PY
+)
+  [ -z "$URL" ] && URL=https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
   echo BLENDER_URL $URL
   mkdir -p /w/bl && curl -sL $URL | tar -xJ -C /w/bl && ln -sfn $(ls -d /w/bl/blender-*) /w/blender
 fi
