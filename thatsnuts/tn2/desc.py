@@ -24,9 +24,14 @@ L.append("VIDEO EXCERPTS (short clips used for commentary and education)")
 L+=["\"The Tunnel of Samos\", Project MATHEMATICS! (Tom M. Apostol, California Institute of Technology, 1995), via the Internet Archive"]
 L.append("")
 L.append("PHOTOS (Wikimedia Commons)")
+from collections import OrderedDict
+G=OrderedDict()
 for k in used:
-    x=PH[k]; a=re.sub(r'\s+',' ',x['art']).replace('&amp;','&').strip()[:60] or 'unknown'
-    L.append(f"\"{x['title'][5:]}\" by {a}, {x['lic']}")
+    x=PH[k]; a=re.sub(r'\s+',' ',x['art']).replace('&amp;','&').strip()[:50] or 'unknown'
+    a=re.sub(r' at (English|German) Wikipedia','',a)
+    G.setdefault((a,x['lic']),[]).append(re.sub(r'\.(jpg|JPG|jpeg)$','',x['title'][5:]))
+for (a,lic),ts in G.items():
+    L.append(f"{a} ({lic}): " + '; '.join(ts))
 L.append("3D cutaways, isometric models, diagrams and maps: That's Nuts! (Blender + code). Map data: Natural Earth (public domain).")
 L.append("")
 L.append("MUSIC")
