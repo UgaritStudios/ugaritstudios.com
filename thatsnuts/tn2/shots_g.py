@@ -146,7 +146,7 @@ def letters(sp, d):
         if t < ta:
             title_top(img, 'WEST WALL: PAINTED LETTERS', t, 0.1)
             dr.rectangle((80, 380, 1840, 640), fill=(168, 146, 112))
-            sp_ = 300
+            sp_ = 270
             for k in range(7):
                 x = 160+k*sp_; a = ease((t-0.4-k*0.25)/0.3)
                 if a > 0: text(img, (x, 470), GL[k], bitter(110), fill=(150, 40, 30), anchor='mm', alpha=a, shadow=False)
@@ -279,7 +279,7 @@ def known(sp, d):
             text(img, (x, 240), hd, fit_font(hd, 760, 38, mont), fill=BRASS_L, anchor='mm', alpha=a)
             for j, (txt, tin) in enumerate(items):
                 b = ease((t-tin)/0.35)
-                if b > 0: text(img, (x-370, 330+j*95), ('✓ ' if col == 0 else '? ')+txt, fit_font(txt, 700, 34, mont), fill=WHITE, anchor='lm', alpha=b)
+                if b > 0: text(img, (x-370, 330+j*95), ('+ ' if col == 0 else '? ')+txt, fit_font(txt, 700, 34, mont), fill=WHITE, anchor='lm', alpha=b)
         yield img
 
 # ---- 12. name card / date card ----
