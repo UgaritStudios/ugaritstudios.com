@@ -36,13 +36,16 @@ if DEVICE == 'GPU':
     prefs = bpy.context.preferences.addons['cycles'].preferences
     ok = False
     for typ in ('OPTIX', 'CUDA'):
-        try:
-            prefs.compute_device_type = typ; prefs.refresh_devices()
-            devs = [d for d in prefs.devices if d.type == typ]
-            if devs:
-                for d in prefs.devices: d.use = (d.type == typ)
-                ok = True; print('GPU_DEVICE', typ, [d.name for d in devs], flush=True); break
-        except Exception as e: print('gpu err', typ, e)
+        try: prefs.compute_device_type = typ
+        except Exception as e: print('gpu err set', typ, e, flush=True); continue
+        for fn in ('refresh_devices', 'get_devices'):
+            try: getattr(prefs, fn)()
+            except Exception as e: print('gpu err', fn, e, flush=True)
+        print('DEVICES', typ, [(d.name, d.type) for d in prefs.devices], flush=True)
+        devs = [d for d in prefs.devices if d.type == typ]
+        if devs:
+            for d in prefs.devices: d.use = (d.type == typ)
+            ok = True; print('GPU_DEVICE', typ, [d.name for d in devs], flush=True); break
     if not ok:
         print('NO GPU FOUND, exiting', flush=True); sys.exit(3)
     cy.device = 'GPU'
