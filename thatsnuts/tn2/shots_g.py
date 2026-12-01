@@ -96,7 +96,7 @@ def rate(sp, d):
             b = ease((t-ts)/0.4); text(img, (W/2, 660), 'TWO CREWS: NORTH + SOUTH', mont(46), fill=BRASS_L, anchor='mm', alpha=b)
         ty = ev(sp, 'years', 99)
         if t > ty:
-            yrs = min(8, int(1+(t-ty)/0.18)); im = brass_text(f'{yrs}+ YEARS' if yrs == 8 else f'{yrs} YEARS', 120)
+            yrs = min(8, int(1+(t-ty)/0.08)); im = brass_text(f'{yrs}+ YEARS' if yrs == 8 else f'{yrs} YEARS', 120)
             img.paste(im, (int(W/2-im.width/2), 730), im)
         yield img
 
@@ -126,15 +126,18 @@ def sight(sp, d):
         a = ease((t-1.2)/0.6)
         if a > 0 and len(xs) > 1:
             ex = xs[-1]; ey = cy(ex)
-            blocked = t > tn and tn < 99 and ex > 1000 and t < tc
+            blocked = t > tn and tn < 99 and ex > 1000 and t < tc+0.6
             col = (255, 90, 60, 255) if blocked else (255, 230, 150, 255)
             pl(dr, [(ex, ey), (150, y0)], a, col, 4, dash=14)
             if blocked: lab(img, 1000, y0+190, 'VIEW BLOCKED BY THE BEND', t, tn+0.8, 30)
-        if t > tc:
+        if t > tc and len(xs) > 1:
             b = ease((t-tc)/0.6)
-            # notch cut on the inside of the curve
-            dr.polygon([(1020, y0-hw), (1130, y0-hw+int(-36*b)), (1260, y0-hw)], fill=(30, 40, 58, 255), outline=EMBER)
-            lab(img, 1140, y0-hw-110, 'NOTCH CUT TO RESTORE THE VIEW', t, tc+0.3, 30)
+            seg = [x for x in xs if 940 <= x <= 1400]
+            if seg:
+                wall = [(x, cy(x)-hw) for x in seg]
+                cut = [(x, min(cy(x)-hw, cy(x)-hw+(y0-12-(cy(x)-hw))*b)) for x in seg]
+                dr.polygon(wall+cut[::-1], fill=(30, 40, 58, 255)); dr.line(cut, fill=EMBER, width=5)
+            lab(img, 1170, y0-150, 'NOTCH CUT TO RESTORE THE VIEW', t, tc+0.3, 30)
         yield img
 
 # ---- 5. painted letters every 20.59 m + angle unit 7.5 deg ----
@@ -168,8 +171,8 @@ def letters(sp, d):
 
 # ---- 6. detour plan: bad rock at 273 m, triangle 22.5/45/22.5, overshoot, south straight 390 m ----
 def detour(sp, d):
-    n = nfr(d); S = 0.62  # px per metre (vertical plan, north at top)
-    X = 860; YN = 120; YS = YN+1036*S
+    n = nfr(d); S = 0.75  # px per metre (vertical plan, north at top)
+    X = 860; YN = 110; YS = YN+1036*S
     tb = ev(sp, 'bad', 0.8); tt = ev(sp, 'tri', 99); to = ev(sp, 'over', 99); ts = ev(sp, 'south', 99)
     y273 = YN+273*S
     for i in range(n):
@@ -183,23 +186,23 @@ def detour(sp, d):
                 yy = y273+12+k*7; dr.line((X-260*b, yy, X+260*b, yy+18), fill=(140, 90, 60, 200), width=3)
             lab(img, X+330, y273+60, 'WATER, WEAK ROCK, MUD', t, tb+0.3, 30, anchor='lm')
             lab(img, X-330, y273, '273 m', t, tb+0.3, 32, anchor='rm')
-        L = 230  # px, enlarged for legibility (not to scale)
+        L = 115  # px (detour drawn slightly enlarged)
         ang = math.radians(22.5)
         p0 = (X, y273); p1 = (X-L*math.sin(ang), y273+L*math.cos(ang)); p2 = (X, y273+2*L*math.cos(ang))
         if t > tt:
             c = ease((t-tt)/1.6)
             pl(dr, [p0, p1, p2], c, BRASS_L, 5, dash=10)
-            lab(img, p1[0]-40, p1[1]-80, 'TURN 45°', t, tt+1.0, 30, anchor='rm')
-            lab(img, X+60, y273+70, 'TURN 22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X+60, p2[1]-50, 'TURN 22.5°', t, tt+1.4, 30, anchor='lm')
+            lab(img, p1[0]-40, p1[1], 'TURN 45°', t, tt+1.0, 30, anchor='rm')
+            lab(img, X+60, y273+40, 'TURN 22.5°', t, tt+0.5, 30, anchor='lm'); lab(img, X-60, p2[1]+10, 'TURN 22.5°', t, tt+1.4, 30, anchor='lm')
             lab(img, 420, 900, 'ISOSCELES TRIANGLE: TWO EQUAL SIDES', t, tt+2.0, 30)
         if t > to:
             o = ease((t-to)/1.8)
-            q1 = (p1[0]-40, p1[1]+30); q2 = (X+70, p2[1]+60); q3 = (X+60, p2[1]+120); q4 = (X+40, max(p2[1]+170, YN+650*S))
+            ys = YS-390*S; q1 = (p1[0]-25, p1[1]+18); q2 = (X+45, p2[1]+22); q3 = (X+38, (p2[1]+ys)/2+8); q4 = (X+34, ys-6)
             pl(dr, [p0, q1, q2, q3, q4], o, EMBER, 10)
-            lab(img, X+150, p2[1]+80, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
+            lab(img, X+150, p2[1]+30, 'OVERSHOT, THEN TURNED BACK EAST', t, to+1.4, 30, anchor='lm')
         if t > ts:
             s = ease((t-ts)/1.2); pl(dr, [(X, YS), (X, YS-390*S)], s, (120, 210, 255), 10)
-            lab(img, X+330, YS-200*S, 'SOUTH: STRAIGHT, STOPPED AT ~390 m', t, ts+1.0, 30, anchor='lm')
+            lab(img, X+150, YS-150*S, 'SOUTH: STRAIGHT, STOPPED AT ~390 m', t, ts+1.0, 30, anchor='lm')
         yield img
 
 # ---- 7. level floor vs spring water 3 m lower (section) ----
@@ -273,7 +276,7 @@ def known(sp, d):
     for i in range(n):
         t = i/FPS; img = blueprint_bg(t); dr = ImageDraw.Draw(img, 'RGBA')
         for col, (hd, items, x) in enumerate((('WE KNOW (IT\'S IN THE ROCK)', K, 500), ('STILL THEORY', T, 1420))):
-            a = ease((t-(items[0][1]-0.4 if items else 0))/0.4)
+            a = ease((t-0.2-0.5*col)/0.4)
             if a <= 0: continue
             dr.rounded_rectangle((x-420, 180, x+420, 860), 18, fill=(10, 20, 36, int(200*a)), outline=BRASS+(int(255*a),), width=4)
             text(img, (x, 240), hd, fit_font(hd, 760, 38, mont), fill=BRASS_L, anchor='mm', alpha=a)
