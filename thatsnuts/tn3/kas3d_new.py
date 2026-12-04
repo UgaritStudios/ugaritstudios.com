@@ -368,7 +368,7 @@ def scene_pan():
     # clad pipe, end-on ring: outer carbon steel, inner Inconel lining
     p1 = annulus('pipeOut', 0.95, 1.4, -1.0, 1.0, mat('po', STEEL, 0.4, metal=0.6)); p2 = annulus('pipeIn', 0.8, 0.95, -1.0, 1.05, mat('pi', INCO, 0.15, metal=1.0, emit=0.0, ecol=(200, 230, 255)))
     keyemit(p2.data.materials[0], [(1, 0.0), (190, 0.0), (210, 2.0), (260, 0.4)])
-    for o in (p1, p2): o.location = (3.6, 0, 0.0); o.rotation_euler = (math.radians(90), 0, 0); hide_until(o, 150); pop(o, 150, 170, (1, 1, 1))
+    for o in (p1, p2): o.location = (3.6, 0, 1.0); o.rotation_euler = (math.radians(90), 0, 0); hide_until(o, 150); pop(o, 150, 170, (1, 1, 1))
     pipe_h = 1
     gm = mat('gasarrow', (255, 120, 40), 0.3, emit=3, ecol=(255, 140, 40))
     for i in range(4):
