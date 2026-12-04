@@ -18,4 +18,15 @@ for s in reef islandx complex ssc weld clad lines; do
   curl -sfL "$PUB/tn3d_$s.mp4" -o /home/user/tn3/b3d/tn3d_$s.mp4 && curl -sfL "$PUB/track_$s.json" -o /home/user/tn3/b3d/track_$s.json || echo "B3D_FAIL $s"
 done
 ls -la /home/user/tn3/b3d
+N=$(python3 -c "
+import os
+n=os.cpu_count()
+try:
+    q,pd=open('/sys/fs/cgroup/cpu.max').read().split()
+    if q!='max': n=min(n,max(1,int(int(q)/int(pd))))
+except Exception: pass
+print(min(n,30))")
+echo WORKERS $N
+sed -i "s/render.py \$(nproc)/render.py $N/" /home/user/tn3/run_all.sh
+grep -n "render.py" /home/user/tn3/run_all.sh
 bash /home/user/tn3/run_all.sh
