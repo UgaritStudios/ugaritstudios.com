@@ -68,7 +68,6 @@ add(a, photo('planet','zoom',focus=(0.5,0.5,1.7),label='THE MAN-MADE ISLANDS OF 
 a=at('Fly about 20 minutes',a); add(a, dict(type='map',v0=view(52,46.5,6),v1=view(52.2,46.3,2.2),pins=[(51.9,47.1,'ATYRAU',None),(52.6,45.9,'KASHAGAN',None)],hl=['Kazakhstan'],tz=(0.2,3.0)),ev={'p0':a+1.0,'p1':a+2.2})
 a=at('Every single one',a); add(a, dict(type='clip',src='ph/landsat.mp4',ss=0,se=12,framed=True,credit='VIDEO: YEVGENIY KADRANOV, LANDSAT 2000–2026, CC BY-SA 4.0',label='KASHAGAN FROM SPACE, 2000–2026',speed=1.0,crop=(0,0.1,1,0.9)))
 a=at('The project',a); add(a, dict(type='counter',v1=13000000,fmt='{:,.0f}',unit=' t',size=170,pbg='nasa',credit=pcred('nasa'),t0=0.3,t1=2.6,sub='OF LIMESTONE',sub2='≈ 35 EMPIRE STATE BUILDINGS'),ev={'sub':at('13 million tonnes',a)+0.5,'sub2':at('35 Empire',a)})
-a=at('Here is how an island',a) if False else at('Here',a)
 a=at('how an island like this works',a)-0.5
 add(a, vlab('islandx',[('core','ROCK CORE',1),('armour','ARMOURED SLOPE',1),('mound','ICE-BARRIER MOUND',-1),('ice','SEA ICE',-1),('membrane','WATERPROOF MEMBRANE',1)]),ev={'l0':at('a ring of rock',a),'l1':at('armoured',a),'l2':at('mounds around',a),'l3':at('When the ice moves',a),'l4':at('impermeable membrane',a)})
 a=at('Under the islands',a); add(a, photo('seal','zoom',focus=(0.5,0.5,1.2),label='CASPIAN SEAL',sub='BREEDS ON THE ICE'))
