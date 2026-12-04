@@ -79,9 +79,9 @@ def scene_caspian():
         m = mat(name + 'm', col, 0.9, emit=emit, ecol=(255, 200, 80))
         o = cyl(name, (c[0], c[1], 0.3), 1.0, 0.45, m, v=10); o.scale = (rx, ry, 1); hide_until(o, f0); pop(o, f0, f0 + 14, (rx, ry, 1))
         return o
-    d_m = isl('islD', D, 0.95, 0.65, 150, col=(205, 150, 70), emit=0.5)
-    keyemit(d_m.data.materials[0], [(150, 0.0), (190, 1.6), (230, 0.6), (330, 1.6), (360, 0.6)])
-    sats = [('sat1', (1.4, -0.5), 0.45, 0.32, 175), ('sat2', (4.6, -0.5), 0.4, 0.3, 185), ('sat3', (4.1, -2.9), 0.45, 0.33, 195), ('sat4', (1.7, -2.7), 0.38, 0.28, 205)]
+    d_m = isl('islD', D, 1.4, 0.95, 150, col=(205, 150, 70), emit=0.3)
+    keyemit(d_m.data.materials[0], [(150, 0.0), (190, 0.9), (230, 0.3), (330, 0.9), (360, 0.3)])
+    sats = [('sat1', (1.2, -0.3), 0.7, 0.5, 175), ('sat2', (4.8, -0.4), 0.65, 0.48, 185), ('sat3', (4.2, -3.0), 0.7, 0.5, 195), ('sat4', (1.6, -2.9), 0.6, 0.45, 205)]
     for n, c, rx, ry, f0 in sats: isl(n, c, rx, ry, f0)
     # rig on D
     der = cone('derD', (D[0] - 0.2, D[1], 0.75), 0.18, 0.7, mat('derm', ORANGE, 0.5), v=4); hide_until(der, 215); pop(der, 215, 227)
@@ -98,8 +98,8 @@ def scene_caspian():
     anchor('atyrau', (-5.9, 2.6, 0.5)); anchor('D', (D[0], D[1] - 0.9, 0.3)); anchor('sat', (4.6, -1.0, 0.3)); anchor('sat2', (1.7, -3.2, 0.3))
     anchor('plant', (-1.75, 2.5, 0.5)); anchor('route', (-1.2, 0.5, 0.55)); anchor('lines', (-0.4, 0.7, 0.3)); anchor('tanker', (P[0] + 2.7, P[1] - 2.6, 0.3))
     lights((52, 0, 28), 3.2)
-    cam = cam_iso((-0.2, 0.2, 0), 19.0, 6, 56)
-    set_cam(cam, (-0.4, 0.4, 0), 2, 58, frame=1); set_cam(cam, (0.6, -0.3, 0), 16, 54, frame=330); set_cam(cam, (-0.6, 0.2, 0), 10, 56, frame=NFR); _linearize(cam.parent)
+    cam = cam_iso((-0.2, 0.2, 0), 14.0, 6, 56)
+    set_cam(cam, (-1.6, 1.2, 0), 2, 58, frame=1); set_cam(cam, (0.8, -0.9, 0), 12, 54, frame=200); set_cam(cam, (0.4, -0.2, 0), 14, 54, frame=330); set_cam(cam, (-1.2, 0.6, 0), 8, 56, frame=NFR); _linearize(cam.parent)
 
 # -------- 2. shallow vs deep: house, jacket platform, barge that grounds --------
 def scene_shallow():
@@ -117,7 +117,7 @@ def scene_shallow():
     barge = box('barge', (-2.0, 0.0, -0.5), (3.0, 1.7, 1.7), mat('bgm', (200, 60, 50), 0.6))
     cabin = box('bcab', (-0.9, 0.0, 0.7), (0.7, 1.0, 0.8), mat('bcm', WHITE, 0.6)); cabin.parent = barge; cabin.location = (0.95, 0, 1.2)
     cr = box('bcr', (0, 0, 0), (0.1, 0.1, 1.8), mat('bcr', ORANGE, 0.5)); cr.parent = barge; cr.location = (-1.0, 0, 1.7)
-    hide_until(barge, 200); keyloc(barge, 200, (-3.0, 0, -0.55)); keyloc(barge, 280, (-0.2, 0, -0.55)); keyloc(barge, 330, (1.5, 0, -0.45)); keyloc(barge, 336, (1.78, 0, -0.38)); keyrot(barge, 330, (0, 0, 0)); keyrot(barge, 346, (0, -6, 0)); keyloc(barge, NFR, (1.78, 0, -0.38))
+    hide_until(barge, 200); hide_until(cabin, 200); hide_until(cr, 200); keyloc(barge, 200, (-3.0, 0, -0.55)); keyloc(barge, 280, (-0.2, 0, -0.55)); keyloc(barge, 330, (1.5, 0, -0.45)); keyloc(barge, 336, (1.78, 0, -0.38)); keyrot(barge, 330, (0, 0, 0)); keyrot(barge, 346, (0, -6, 0)); keyloc(barge, NFR, (1.78, 0, -0.38))
     warn = mat('warn', RED, 0.5, emit=0.0, ecol=(255, 60, 40)); barge.data.materials.append(warn)
     stuck = box('stuck', (1.9, 0, -1.1), (0.3, 1.9, 0.14), mat('stk', RED, 0.4, emit=2.0, ecol=(255, 60, 40))); hide_until(stuck, 338)
     anchor('house', (5.2, -0.9, 0.8)); anchor('depth', (8.0, -2.4, -0.75)); anchor('platform', (-6.0, -1.2, 2.0)); anchor('barge', (-1.0, -0.9, 0.6)); anchor('aground', (1.9, -1.0, -1.1)); anchor('deep', (-6.0, -2.3, -3.2))
@@ -141,8 +141,8 @@ def scene_ridge():
         p = box(f'ice{i}', (-9, y, 0.37), (1.5 + random.random() * 0.7, 0.9, 0.14), icem)
         f0 = 10 + wave * 90 + (i % 8) * 5
         hide_until(p, f0); keyloc(p, f0, (-9, y, 0.37)); keyrot(p, f0, (0, 0, 0))
-        stop = -1.1 + wave * 0.5 + random.uniform(-0.2, 0.2)
-        keyloc(p, f0 + 80, (stop - 2.3, y, 0.37))
+        stop = 1.7 - wave * 0.55 + random.uniform(-0.15, 0.15)
+        keyloc(p, f0 + 80, (stop - 2.6, y, 0.37))
         top = 0.4 + 0.22 * (i % 8) * 0.5 + wave * 0.5 + random.uniform(0, 0.3)
         keyloc(p, f0 + 130, (stop, y, top)); keyrot(p, f0 + 130, (random.uniform(-10, 10), random.uniform(-35, -18), 0))
     anchor('ridge', (-1.0, -2.4, 1.0)); anchor('platform', (3.8, -1.4, 1.9)); anchor('ice', (-5.5, -2.6, 0.5))
@@ -155,24 +155,24 @@ def scene_pores():
     global NFR; NFR = 450
     random.seed(21)
     floating_base(20, 6, z=-0.4)
-    # sponge
-    sp = box('sponge', (-5.5, 0, 0.5), (2.6, 2.0, 1.0), mat('spm', YEL, 0.95))
-    dm = mat('holem', (150, 120, 30), 0.95)
-    for i in range(22):
-        x = -6.6 + random.random() * 2.2; y = -0.8 + random.random() * 1.6
-        h = cyl(f'sh{i}', (x, y, 1.0), 0.09 + random.random() * 0.06, 0.04, dm, v=10); hide_until(h, 5)
-    rim = box('scrub', (-5.5, 0, 1.06), (2.6, 2.0, 0.12), mat('scm', (60, 150, 90), 0.95))
-    glass = cyl('glass', (-5.5, 0, 2.3), 0.62, 2.0, mat('glm', GLASS, 0.05, alpha=0.35), v=24); hide_until(glass, 30); pop(glass, 30, 45)
-    shake = cyl('shake', (-5.5, 0, 2.15), 0.56, 1.7, mat('shm', PINK, 0.5), v=24); hide_until(shake, 30)
-    shake.scale = (1, 1, 1.0); shake.keyframe_insert('scale', frame=140); shake.scale = (1, 1, 0.97); shake.keyframe_insert('scale', frame=210)
-    straw = tube('straw', [(-5.4, 0.1, 3.4), (-5.4, 0.1, 1.5)], 0.06, mat('str', WHITE, 0.4)); hide_until(straw, 60); grow(straw, 60, 100)
+    # sponge standing upright; straw from the milkshake glass passes through it
+    sp = box('sponge', (-4.6, 0, 1.5), (1.5, 2.0, 2.4), mat('spm', YEL, 0.95))
+    dm = mat('holem', (140, 108, 24), 0.95)
+    for i in range(26):
+        x = -5.25 + random.random() * 1.3; z = 0.5 + random.random() * 2.0
+        uvs(f'sh{i}', (x, -1.01, z), (0.07 + random.random() * 0.07, 0.03, 0.07 + random.random() * 0.07), dm, seg=10, ring=6)
+    box('scrub', (-4.6, 0, 2.78), (1.5, 2.0, 0.1), mat('scm', (60, 150, 90), 0.95))
+    glass = cyl('glass', (-7.4, 0, 1.2), 0.7, 2.2, mat('glm', GLASS, 0.05, alpha=0.35), v=24); hide_until(glass, 30); pop(glass, 30, 45)
+    shake = cyl('shake', (-7.4, 0, 1.05), 0.64, 1.8, mat('shm', PINK, 0.5), v=24); hide_until(shake, 30)
+    shake.scale = (1, 1, 1.0); shake.keyframe_insert('scale', frame=140); shake.scale = (1, 1, 0.98); shake.keyframe_insert('scale', frame=210)
+    straw = tube('straw', [(-7.3, 0.1, 0.4), (-7.3, 0.1, 2.5), (-3.2, 0.1, 2.5)], 0.07, mat('str', WHITE, 0.4)); hide_until(straw, 60); grow(straw, 60, 110)
     # milkshake drops stuck inside the sponge (a few barely move)
     for i in range(5):
-        d = ico(f'drop{i}', (-5.9 + 0.25 * i, -0.2 + 0.1 * i, 0.8), 0.06, mat(f'dr{i}', PINK, 0.3, emit=0.6, ecol=PINK), sub=2)
-        hide_until(d, 100 + 8 * i); keyloc(d, 100 + 8 * i, (-5.9 + 0.25 * i, -0.2 + 0.1 * i, 0.8)); keyloc(d, 220 + 8 * i, (-5.9 + 0.25 * i + 0.05, -0.2 + 0.1 * i, 0.75))
+        d = ico(f'drop{i}', (-5.2 + 0.25 * i, -1.0, 1.0 + 0.3 * i), 0.07, mat(f'dr{i}', PINK, 0.3, emit=0.6, ecol=PINK), sub=2)
+        hide_until(d, 100 + 8 * i); keyloc(d, 100 + 8 * i, (-5.2 + 0.25 * i, -1.0, 1.0 + 0.3 * i)); keyloc(d, 220 + 8 * i, (-5.2 + 0.25 * i + 0.04, -1.0, 0.95 + 0.3 * i))
     # rock block with pores
     rock = box('rockblk', (5.0, 0, 0.3), (4.4, 2.6, 1.6), mat('rkb', (176, 158, 120), 0.95))
-    pm = mat('porem', (24, 20, 16), 0.9); om = mat('oilpore', (255, 150, 30), 0.3, emit=2.0, ecol=(255, 160, 40))
+    pm = mat('porem', (24, 20, 16), 0.9); om = mat('oilpore', (255, 140, 20), 0.3, emit=0.9, ecol=(255, 130, 20))
     pores = []
     for i in range(34):
         x = 3.0 + random.random() * 4.0; z = -0.35 + random.random() * 1.25
@@ -184,10 +184,10 @@ def scene_pores():
         a, b = random.sample(pores, 2)
         if abs(a[0] - b[0]) < 1.2:
             t = tube(f'thr{i}', [(a[0], -1.32, a[1]), (b[0], -1.32, b[1])], 0.012, pm); hide_until(t, 300 + 3 * i)
-    anchor('sponge', (-6.6, -1.1, 0.9)); anchor('straw', (-5.4, 0.1, 3.3)); anchor('shake', (-6.1, -0.6, 2.4)); anchor('pore', (3.5, -1.4, 0.7)); anchor('oil', (5.6, -1.4, 0.2)); anchor('rock', (7.2, -1.4, -0.4))
+    anchor('sponge', (-5.2, -1.1, 0.6)); anchor('straw', (-5.8, 0.1, 2.6)); anchor('shake', (-7.4, -0.7, 2.0)); anchor('pore', (3.5, -1.4, 0.7)); anchor('oil', (5.6, -1.4, 0.2)); anchor('rock', (7.2, -1.4, -0.4))
     lights((52, 0, 20), 3.2)
-    cam = cam_iso((-5.4, 0, 1.2), 8.5, 4, 62)
-    set_cam(cam, (-5.4, 0, 1.4), 2, 64, frame=1); set_cam(cam, (-5.2, 0, 1.4), 8, 62, frame=210); set_cam(cam, (5.0, 0, 0.6), 0, 74, frame=300); set_cam(cam, (5.0, 0, 0.5), 3, 72, frame=NFR); _linearize(cam.parent)
+    cam = cam_iso((-5.4, 0, 1.2), 9.5, 4, 62)
+    set_cam(cam, (-5.4, 0, 1.4), 2, 64, frame=1); set_cam(cam, (-5.4, 0, 1.4), 8, 62, frame=210); set_cam(cam, (5.0, 0, 0.6), 0, 74, frame=300); set_cam(cam, (5.0, 0, 0.5), 3, 72, frame=NFR); _linearize(cam.parent)
 
 # -------- 5. rubber band to dry twig (hydrogen embrittlement) --------
 def scene_rubber():
@@ -199,7 +199,7 @@ def scene_rubber():
     pb = band_m.node_tree.nodes['Principled BSDF'].inputs['Base Color']
     for f, c in ((1, (30, 30, 34)), (100, (30, 30, 34)), (150, (120, 84, 50))):
         pb.default_value = srgb(c); pb.keyframe_insert('default_value', frame=f)
-    band = tube('bandt', [(-1.5, -0.2, 0.55), (1.5, -0.2, 0.55), (1.5, 0.2, 0.55), (-1.5, 0.2, 0.55), (-1.5, -0.2, 0.55)], 0.05, band_m, square=False)
+    band = tube('bandt', [(-1.5, -0.2, 0.55), (1.5, -0.2, 0.55), (1.5, 0.2, 0.55), (-1.5, 0.2, 0.55), (-1.5, -0.2, 0.55)], 0.08, band_m, square=False)
     hide_from(band, 190)
     for k, sgn in enumerate((-1, 1)):
         h = tube(f'half{k}', [(0.1 * sgn, -0.2, 0.55), (1.5 * sgn, -0.2, 0.55), (1.5 * sgn, 0.2, 0.55), (0.1 * sgn, 0.2, 0.55)], 0.05, mat(f'twig{k}', (120, 84, 50), 0.9))
@@ -218,12 +218,12 @@ def scene_h2s():
     box('deck', (0, 0, -0.1), (9, 5.6, 0.3), mat('dk', STEEL, 0.5))
     pipe = tube('well', [(-2.5, 0, 0.0), (-2.5, 0, 1.6), (0, 0, 1.6)], 0.14, mat('pm', ORANGE, 0.5), square=False)
     cyl('valve', (-1.2, 0, 1.6), 0.28, 0.35, mat('vm', RED, 0.5), rot=(0, math.radians(90), 0), v=12)
-    cm = mat('cloud', GREENG, 0.9, alpha=0.4)
+    cm = mat('cloud', GREENG, 0.9, alpha=0.3)
     for i in range(14):
         x = random.uniform(-0.2, 0.6); y = random.uniform(-0.8, 0.8)
         c = uvs(f'cl{i}', (0 + x, y, 1.6), (0.4, 0.4, 0.4), cm); hide_until(c, 40 + i * 6)
-        keyloc(c, 40 + i * 6, (0 + x, y, 1.6)); keyloc(c, 40 + i * 6 + 150, (1.5 + x + random.uniform(0, 2.2), y + random.uniform(-1.2, 1.2), 2.2 + random.uniform(0, 1.2)))
-        c.scale = (0.2, 0.2, 0.2); c.keyframe_insert('scale', frame=40 + i * 6); c.scale = (0.9 + random.random() * 0.5,) * 3; c.keyframe_insert('scale', frame=40 + i * 6 + 150)
+        keyloc(c, 40 + i * 6, (0 + x, y, 1.6)); keyloc(c, 40 + i * 6 + 150, (0.8 + x + random.uniform(0, 2.4), y + random.uniform(-1.0, 1.0), 1.9 + random.uniform(0, 0.9)))
+        c.scale = (0.2, 0.2, 0.2); c.keyframe_insert('scale', frame=40 + i * 6); c.scale = (0.5 + random.random() * 0.3,) * 3; c.keyframe_insert('scale', frame=40 + i * 6 + 150)
     egg = uvs('egg', (2.6, -1.0, 0.45), (0.5, 0.5, 0.65), mat('eggm', (225, 215, 150), 0.6)); hide_until(egg, 120); pop(egg, 120, 135, (0.5, 0.5, 0.65))
     yolk = uvs('crk', (2.6, -1.4, 0.7), (0.28, 0.1, 0.22), mat('gy', (130, 170, 40), 0.5, emit=0.6, ecol=(140, 200, 50))); hide_until(yolk, 150)
     for k in range(4):
@@ -243,22 +243,22 @@ def scene_flare():
     cyl('stack', (1.6, 0, 2.2), 0.09, 3.8, mat('stk', STEEL, 0.4), v=8)
     for i in range(3): box(f'rk{i}', (-1.8 + 0.8 * i, 0.3, 0.6), (0.6, 1.8, 0.1), mat(f'rkm{i}', ORANGE, 0.6))
     fl = mat('flame', (255, 140, 30), 0.4, emit=6, ecol=(255, 150, 40))
-    f1 = cone('flame', (1.6, 0, 4.4), 0.32, 1.0, fl, v=8); f1.rotation_euler = (0, 0, 0)
+    f1 = cone('flame', (1.6, 0, 4.4), 0.38, 1.3, mat('flame0', (255, 110, 20), 0.4, emit=5, ecol=(255, 110, 20)), v=8); f1.rotation_euler = (0, 0, 0)
     for f in range(1, NFR, 3):
         s = 0.8 + random.random() * 0.55; f1.scale = (s, s, 0.9 + random.random() * 0.7); f1.keyframe_insert('scale', frame=f)
     sm = mat('smoke', (120, 118, 108), 0.9, alpha=0.5)
     for i in range(16):
         c = uvs(f'sm{i}', (1.6, 0, 4.9), (0.3, 0.3, 0.3), sm); f0 = 20 + i * 14
         hide_until(c, f0); keyloc(c, f0, (1.6, 0, 4.9)); keyloc(c, f0 + 120, (3.2 + random.random() * 1.2, random.uniform(-0.8, 0.8), 5.8 + random.random()))
-        c.scale = (0.2, 0.2, 0.2); c.keyframe_insert('scale', frame=f0); c.scale = (0.9 + random.random() * 0.4,) * 3; c.keyframe_insert('scale', frame=f0 + 120)
+        c.scale = (0.2, 0.2, 0.2); c.keyframe_insert('scale', frame=f0); c.scale = (0.6 + random.random() * 0.3,) * 3; c.keyframe_insert('scale', frame=f0 + 120)
     so = mat('so2', SULF, 0.5, emit=1.2, ecol=SULF)
     for i in range(10):
         a = ico(f'so{i}', (2.4, 0, 5.2), 0.11, so, sub=2); f0 = 70 + i * 16
         hide_until(a, f0); keyloc(a, f0, (2.0, 0, 5.0)); keyloc(a, f0 + 110, (4.0 + random.random(), random.uniform(-1, 1), 6.2 + random.random() * 0.8))
     anchor('flame', (1.6, -0.5, 4.6)); anchor('so2', (3.8, -0.6, 5.8)); anchor('lines', (-1.2, -1.0, 0.8))
     lights((50, 0, 28), 3.2)
-    cam = cam_iso((0.8, 0, 2.2), 9.5, 8, 66)
-    set_cam(cam, (0.8, 0, 2.2), 2, 68, frame=1); set_cam(cam, (1.0, 0, 2.4), 16, 62, frame=NFR); _linearize(cam.parent)
+    cam = cam_iso((0.8, 0, 3.0), 13.0, 8, 66)
+    set_cam(cam, (0.8, 0, 3.0), 2, 68, frame=1); set_cam(cam, (1.4, 0, 3.2), 16, 62, frame=NFR); _linearize(cam.parent)
 
 # -------- 8. crack that grows suddenly after a long delay --------
 def scene_delay():
@@ -271,7 +271,7 @@ def scene_delay():
     c = box('crack', (0, -1.34, 0.5), (0.05, 0.03, 0.15), crk); c.scale = (1, 1, 1)
     # crack grows very slowly, then suddenly
     for f, s in ((1, 0.12), (120, 0.17), (200, 0.2), (210, 1.0)):
-        c.scale = (1, 1, s * 6.0); c.keyframe_insert('scale', frame=f)
+        c.scale = (0.05, 0.03, 0.15 * s * 6.0); c.keyframe_insert('scale', frame=f)
     keyloc(L, 1, (-1.5, 0, 0.5)); keyloc(L, 211, (-1.5, 0, 0.5)); keyloc(L, 236, (-1.9, 0, 0.5)); keyloc(R, 1, (1.5, 0, 0.5)); keyloc(R, 211, (1.5, 0, 0.5)); keyloc(R, 236, (1.9, 0, 0.5))
     # clock
     face = cyl('clock', (0, -3.3, 1.5), 0.9, 0.12, mat('ck', WHITE, 0.4), rot=(math.radians(90), 0, 0), v=32)
@@ -292,10 +292,10 @@ def scene_membrane():
     random.seed(13)
     floating_base(14, 6, z=-2.9)
     box('seabed', (0, 0, -2.5), (14, 5.8, 0.4), mat('sbm', SAND, 0.95))
-    sea = box('sea', (0, 0, -1.0), (14, 5.8, 2.1), mat('seam', WATER, 0.1, alpha=0.35))
+    sea = box('sea', (0, 0, -1.0), (14, 5.8, 2.1), mat('seam', WATER, 0.1, alpha=0.2))
     core = prism('core', [(-3.6, -2.3), (3.6, -2.3), (2.9, 0.4), (-2.9, 0.4)], -2.5, 2.5, mat('corem', LIME, 0.9))
     # membrane: thick black liner hugging the core like a pool lining
-    mem = prism('mem', [(-3.75, -2.3), (3.75, -2.3), (3.0, 0.45), (2.9, 0.4), (3.62, -2.2), (-3.62, -2.2), (-2.9, 0.4), (-3.0, 0.45)], -2.55, 2.55, mat('memm', MEMB, 0.4, emit=0.0, ecol=(120, 160, 255)))
+    mem = prism('mem', [(-3.9, -2.35), (3.9, -2.35), (3.08, 0.5), (2.9, 0.4), (3.6, -2.15), (-3.6, -2.15), (-2.9, 0.4), (-3.08, 0.5)], -2.55, 2.55, mat('memm', MEMB, 0.4, emit=0.0, ecol=(120, 160, 255)))
     keyemit(mem.data.materials[0], [(1, 0.0), (30, 2.5), (80, 0.0), (90, 0.0), (110, 2.5), (160, 0.0)]); hide_until(mem, 20); pop(mem, 20, 50)
     # berm walls + equipment on the island top
     for sx in (-1, 1): box(f'berm{sx}', (sx * 2.75, 0, 0.6), (0.3, 5.0, 0.4), mat(f'brm{sx}', (140, 130, 112), 0.9))
@@ -340,19 +340,19 @@ def scene_swap():
     pm = mat('pipe', STEEL, 0.35, metal=0.7)
     tube('pl', [(-7, 0, 0.0), (-1.8, 0, 0.0)], 0.28, pm); tube('pr', [(1.8, 0, 0.0), (7, 0, 0.0)], 0.28, pm)
     old = tube('old', [(-1.8, 0, 0.0), (1.8, 0, 0.0)], 0.28, mat('oldm', (150, 60, 50), 0.5, emit=0.0, ecol=(255, 70, 40)))
-    keyemit(old.data.materials[0], [(1, 0.0), (20, 2.0), (50, 0.8), (70, 2.5)])
+    keyemit(old.data.materials[0], [(1, 0.0), (20, 0.9), (50, 0.4), (70, 1.0)])
     leak = ico('leak', (0, 0, 0.45), 0.2, mat('lk', (255, 200, 80), 0.3, emit=4, ecol=(255, 200, 80)), sub=2); hide_from(leak, 120)
     for f in range(20, 120, 6): leak.scale = (1 + 0.5 * math.sin(f), 1 + 0.5 * math.sin(f), 1 + 0.5 * math.sin(f * 0.8)); leak.keyframe_insert('scale', frame=f)
     keyloc(old, 1, (0, 0, 0)); keyloc(old, 130, (0, 0, 0)); keyloc(old, 175, (0, 0, 3.2)); hide_from(old, 180)
-    crane = box('crane', (0, 0, 4.8), (0.5, 0.5, 0.3), mat('crm', ORANGE, 0.5)); hide_until(crane, 100); pop(crane, 100, 115)
-    cable = box('cab', (0, 0, 3.6), (0.05, 0.05, 2.4), mat('cbm', (40, 40, 44), 0.5)); hide_until(cable, 105)
+    crane = box('crane', (0, 0, 4.8), (1.4, 0.8, 0.5), mat('crm', ORANGE, 0.5)); hide_until(crane, 100); pop(crane, 100, 115)
+    cable = box('cab', (0, 0, 3.6), (0.1, 0.1, 2.4), mat('cbm', (230, 230, 230), 0.5)); hide_until(cable, 105)
     nw = tube('new', [(-1.8, 0, 0.0), (1.8, 0, 0.0)], 0.28, mat('nwm', INCO, 0.2, metal=1.0, emit=0.3, ecol=(200, 220, 255))); hide_until(nw, 190)
     keyloc(nw, 190, (0, 0, 3.2)); keyloc(nw, 240, (0, 0, 0))
     flow = tube('flow', [(-7, 0, 0.0), (7, 0, 0.0)], 0.17, flowmat('flowm', (255, 140, 40), axis='X', speed=4.0, scale=2.0, strength=5.0, nfr=NFR)); hide_until(flow, 260)
     anchor('leak', (0, -0.9, 0.5)); anchor('crane', (0, -0.7, 4.8)); anchor('new', (0, -0.9, 0.2)); anchor('flow', (4.5, -0.9, 0.3))
     lights((52, 0, 25), 3.2)
-    cam = cam_iso((0, 0, 1.6), 13.5, 4, 66)
-    set_cam(cam, (0, 0, 1.6), 3, 68, frame=1); set_cam(cam, (0, 0, 1.4), 14, 62, frame=NFR); _linearize(cam.parent)
+    cam = cam_iso((0, 0, 1.9), 10.0, 4, 66)
+    set_cam(cam, (0, 0, 1.9), 3, 68, frame=1); set_cam(cam, (0, 0, 1.7), 14, 62, frame=NFR); _linearize(cam.parent)
 
 # -------- 12. frying pan vs clad pipe --------
 def scene_pan():
@@ -368,7 +368,8 @@ def scene_pan():
     # clad pipe, end-on ring: outer carbon steel, inner Inconel lining
     p1 = annulus('pipeOut', 0.95, 1.4, -1.0, 1.0, mat('po', STEEL, 0.4, metal=0.6)); p2 = annulus('pipeIn', 0.8, 0.95, -1.0, 1.05, mat('pi', INCO, 0.15, metal=1.0, emit=0.0, ecol=(200, 230, 255)))
     keyemit(p2.data.materials[0], [(1, 0.0), (190, 0.0), (210, 2.0), (260, 0.4)])
-    for o in (p1, p2): o.location = (3.6, 0, 0.9); o.rotation_euler = (math.radians(70), 0, math.radians(-20)); hide_until(o, 150); pop(o, 150, 170, (1, 1, 1))
+    for o in (p1, p2): o.location = (3.6, 0, 0.0); o.rotation_euler = (math.radians(90), 0, 0); hide_until(o, 150); pop(o, 150, 170, (1, 1, 1))
+    pipe_h = 1
     gm = mat('gasarrow', (255, 120, 40), 0.3, emit=3, ecol=(255, 140, 40))
     for i in range(4):
         a = cone(f'gas{i}', (3.6 + (i - 1.5) * 0.28, -2.2 - i * 0.2, 0.9 + (i - 1.5) * 0.08), 0.09, 0.4, gm, v=4); a.rotation_euler = (math.radians(-110), 0, 0); hide_until(a, 190 + 6 * i)
@@ -422,7 +423,7 @@ def scene_pressure():
         c = uvs(f'st{i}', (-3.2, 0, 2.5), (0.2, 0.2, 0.2), sm); f0 = 120 + i * 10
         hide_until(c, f0); keyloc(c, f0, (-3.2, 0, 2.5)); keyloc(c, f0 + 60, (-3.0 + random.uniform(-0.5, 0.5), random.uniform(-0.4, 0.4), 4.0))
     # reservoir: pressurised oil under a rock cap with arrows pushing out
-    rock = box('cap', (3.8, 0, 0.9), (4.2, 3.0, 1.6), mat('cpr', (150, 130, 100), 0.9)); oilb = box('oilb', (3.8, 0, 0.05), (4.0, 2.8, 0.6), mat('oilbm', (60, 38, 14), 0.4, emit=0.6, ecol=(160, 90, 20)))
+    rock = box('cap', (3.8, 0, 1.0), (4.2, 3.0, 1.4), mat('cpr', (150, 130, 100), 0.9, alpha=0.35)); oilb = box('oilb', (3.8, 0, 0.05), (4.0, 2.8, 0.6), mat('oilbm', (60, 38, 14), 0.4, emit=0.6, ecol=(160, 90, 20)))
     for k in range(6):
         a = cone(f'pa{k}', (2.5 + 0.5 * k, 0, 0.45), 0.14, 0.5, mat('pam', RED, 0.3, emit=3, ecol=(255, 70, 40)), v=4); hide_until(a, 175 + 5 * k)
         keyloc(a, 175 + 5 * k, (2.5 + 0.5 * k, 0, 0.5)); keyloc(a, 250, (2.5 + 0.5 * k, 0, 0.9))
